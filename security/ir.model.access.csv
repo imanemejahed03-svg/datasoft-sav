@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sav_request_manager,Request Manager,model_sav_request,datasoft_sav.group_sav_manager,1,1,1,1
+access_sav_intervention_manager,Intervention Manager,model_sav_intervention,datasoft_sav.group_sav_manager,1,1,1,1
+access_sav_warranty_manager,Warranty Manager,model_sav_warranty,datasoft_sav.group_sav_manager,1,1,1,1
+access_sav_request_technician,Request Technician,model_sav_request,datasoft_sav.group_sav_technician,1,1,1,0
+access_sav_intervention_technician,Intervention Technician,model_sav_intervention,datasoft_sav.group_sav_technician,1,1,1,0
+access_sav_warranty_technician,Warranty Technician,model_sav_warranty,datasoft_sav.group_sav_technician,1,1,1,0

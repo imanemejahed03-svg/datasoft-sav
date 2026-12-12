@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Vue liste des demandes SAV -->
+    <record id="view_sav_request_list" model="ir.ui.view">
+        <field name="name">sav.request.list</field>
+        <field name="model">sav.request</field>
+        <field name="arch" type="xml">
+            <list string="Demandes SAV">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="request_date"/>
+                <field name="priority" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vue formulaire d'une demande SAV -->
+    <record id="view_sav_request_form" model="ir.ui.view">
+        <field name="name">sav.request.form</field>
+        <field name="model">sav.request</field>
+        <field name="arch" type="xml">
+            <form string="Demande SAV">
+
+                <!-- Workflow Buttons -->
+                <header>
+                    <button name="action_start"
+                            string="Commencer"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'new'"/>
+
+                    <button name="action_resolve"
+                            string="Résoudre"
+                            type="object"
+                            class="btn-success"
+                            invisible="state != 'in_progress'"/>
+
+                    <button name="action_cancel"
+                            string="Annuler"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state in ['resolved', 'cancelled']"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="new,in_progress,resolved,cancelled"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="request_date"/>
+                        </group>
+
+                        <group>
+                            <field name="priority"/>
+                            <field name="intervention_count"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description du problème">
+                            <field name="problem_description"/>
+                        </page>
+
+                        <page string="Interventions">
+                            <field name="intervention_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="technician_id"/>
+                                    <field name="planned_date"/>
+                                    <field name="intervention_date"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue recherche -->
+    <record id="view_sav_request_search" model="ir.ui.view">
+        <field name="name">sav.request.search</field>
+        <field name="model">sav.request</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher une demande">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+
+                <filter name="new"
+                        string="Nouveau"
+                        domain="[('state','=','new')]"/>
+
+                <filter name="in_progress"
+                        string="En cours"
+                        domain="[('state','=','in_progress')]"/>
+
+                <filter name="urgent"
+                        string="Urgente"
+                        domain="[('priority','=','urgent')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_sav_request" model="ir.actions.act_window">
+        <field name="name">Demandes SAV</field>
+        <field name="res_model">sav.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sav_request_search"/>
+    </record>
+
+</odoo>
+

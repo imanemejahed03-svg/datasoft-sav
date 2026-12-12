@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Catégorie de l'application -->
+    <record id="module_category_sav" model="ir.module.category">
+        <field name="name">DATASOFT SAV</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <!-- Privilège SAV -->
+    <record id="privilege_sav" model="res.groups.privilege">
+        <field name="name">Gestion SAV</field>
+        <field name="category_id" ref="module_category_sav"/>
+    </record>
+
+    <!-- Responsable SAV -->
+    <record id="group_sav_manager" model="res.groups">
+        <field name="name">Responsable SAV</field>
+        <field name="privilege_id" ref="privilege_sav"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Technicien SAV -->
+    <record id="group_sav_technician" model="res.groups">
+        <field name="name">Technicien SAV</field>
+        <field name="privilege_id" ref="privilege_sav"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+</odoo>

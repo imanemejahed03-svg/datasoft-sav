@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Statistiques des demandes SAV -->
+    <record id="view_sav_request_graph" model="ir.ui.view">
+        <field name="name">sav.request.graph</field>
+        <field name="model">sav.request</field>
+        <field name="arch" type="xml">
+            <graph string="Statistiques des demandes SAV" type="bar">
+                <field name="priority" type="row"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Analyse Pivot des demandes -->
+    <record id="view_sav_request_pivot" model="ir.ui.view">
+        <field name="name">sav.request.pivot</field>
+        <field name="model">sav.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des demandes SAV">
+                <field name="request_date" type="row" interval="month"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Statistiques des interventions -->
+    <record id="view_sav_intervention_graph" model="ir.ui.view">
+        <field name="name">sav.intervention.graph</field>
+        <field name="model">sav.intervention</field>
+        <field name="arch" type="xml">
+            <graph string="Coût des interventions" type="bar">
+                <field name="technician_id" type="row"/>
+                <field name="cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Analyse Pivot des interventions -->
+    <record id="view_sav_intervention_pivot" model="ir.ui.view">
+        <field name="name">sav.intervention.pivot</field>
+        <field name="model">sav.intervention</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des interventions">
+                <field name="technician_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Actions statistiques -->
+    <record id="action_sav_request_statistics" model="ir.actions.act_window">
+        <field name="name">Statistiques des demandes</field>
+        <field name="res_model">sav.request</field>
+        <field name="view_mode">graph,pivot,list</field>
+    </record>
+
+    <record id="action_sav_intervention_statistics" model="ir.actions.act_window">
+        <field name="name">Statistiques des interventions</field>
+        <field name="res_model">sav.intervention</field>
+        <field name="view_mode">graph,pivot,list</field>
+    </record>
+</odoo>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Menu principal -->
+    <menuitem
+        id="menu_sav_root"
+        name="Gestion SAV"
+        sequence="10"
+        web_icon="datasoft_sav,static/description/icon.jpeg"
+    />
+
+    <!-- Demandes SAV -->
+    <menuitem
+        id="menu_sav_request"
+        name="Demandes SAV"
+        parent="menu_sav_root"
+        action="action_sav_request"
+        sequence="10"
+    />
+
+    <!-- Interventions techniques -->
+    <menuitem
+        id="menu_sav_intervention"
+        name="Interventions Techniques"
+        parent="menu_sav_root"
+        action="action_sav_intervention"
+        sequence="20"
+    />
+
+    <!-- Garanties -->
+    <menuitem
+        id="menu_sav_warranty"
+        name="Garanties"
+        parent="menu_sav_root"
+        action="action_sav_warranty"
+        sequence="30"
+    />
+
+    <!-- Statistiques -->
+    <menuitem
+        id="menu_sav_statistics"
+        name="Statistiques"
+        parent="menu_sav_root"
+        sequence="40"
+    />
+
+    <!-- Statistiques des demandes -->
+    <menuitem
+        id="menu_sav_request_statistics"
+        name="Demandes SAV"
+        parent="menu_sav_statistics"
+        action="action_sav_request_statistics"
+        sequence="10"
+    />
+
+    <!-- Statistiques des interventions -->
+    <menuitem
+        id="menu_sav_intervention_statistics"
+        name="Interventions"
+        parent="menu_sav_statistics"
+        action="action_sav_intervention_statistics"
+        sequence="20"
+    />
+</odoo>
